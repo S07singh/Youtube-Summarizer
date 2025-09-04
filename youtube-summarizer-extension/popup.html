@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Video Summarizer</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">📹</div>
+            <h1>YouTube Summarizer</h1>
+        </div>
+
+        <div class="url-section">
+            <div class="current-video" id="currentVideo" style="display: none;">
+                <div class="video-info">
+                    <div class="video-thumbnail">
+                        <img id="videoThumbnail" src="" alt="Video thumbnail">
+                    </div>
+                    <div class="video-details">
+                        <h3 id="videoTitle">Loading...</h3>
+                        <p id="videoChannel">Channel</p>
+                    </div>
+                </div>
+                <button id="useCurrentVideo" class="btn-secondary">Use Current Video</button>
+            </div>
+
+            <div class="manual-input">
+                <label for="youtubeUrl">YouTube URL:</label>
+                <input type="text" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=..." />
+            </div>
+        </div>
+
+        <div class="actions-section">
+            <div class="action-card">
+                <h2>📝 Generate Summary</h2>
+                <button id="summarizeBtn" class="btn-primary">
+                    <span class="btn-text">Summarize Video</span>
+                    <div class="loading-spinner" style="display: none;"></div>
+                </button>
+                
+                <div id="summaryResult" class="result-box" style="display: none;">
+                    <h3>Summary:</h3>
+                    <div class="content" id="summaryContent"></div>
+                </div>
+            </div>
+
+            <div class="action-card">
+                <h2>❓ Ask Questions</h2>
+                <input type="text" id="questionInput" placeholder="What is this video about?" />
+                <button id="askBtn" class="btn-primary">
+                    <span class="btn-text">Get Answer</span>
+                    <div class="loading-spinner" style="display: none;"></div>
+                </button>
+                
+                <div id="answerResult" class="result-box" style="display: none;">
+                    <h3>Answer:</h3>
+                    <div class="content" id="answerContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+        <div class="footer">
+            <div class="settings">
+                <label for="apiUrl">Backend URL:</label>
+                <input type="text" id="apiUrl" value="http://localhost:8000" />
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
